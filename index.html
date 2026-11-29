@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profil & Portofolio — Yoga Ramadhani</title>
+  <title>Portofolio — Yoga Ramadhani</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,17 +11,15 @@
 
   <style>
     :root {
-      --bg-primary: #F8F9FA;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --accent: #2563EB;
-      --accent-soft: #EFF6FF;
-      --accent-mid: #C9DAFF;
-      --border: #E2E8F0;
-      --ink: #0F172A;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-tag: #F1F5F9;
+      --text-main: #0F172A;
+      --text-body: #475569;
+      --text-light: #64748B;
+      --primary: #2563EB;
+      --primary-light: #EFF6FF;
+      --line: #E2E8F0;
     }
 
     * {
@@ -30,54 +28,34 @@
       box-sizing: border-box;
     }
 
-    html.lenis, html.lenis body {
-      height: auto;
-    }
-    .lenis.lenis-smooth {
-      scroll-behavior: auto !important;
-    }
-    .lenis.lenis-smooth [data-lenis-prevent] {
-      overscroll-behavior: contain;
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background-color: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.7;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand {
+    h1, h2, h3, .site-logo {
       font-family: 'Plus Jakarta Sans', sans-serif;
       letter-spacing: -0.02em;
     }
 
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: var(--accent);
-      transform-origin: left center;
-      transform: scaleX(0);
-      z-index: 100;
-    }
-
     header {
-      position: fixed;
+      position: sticky;
       top: 0;
-      width: 100%;
-      background: rgba(248, 249, 250, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      z-index: 50;
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      z-index: 40;
     }
 
-    .nav-container {
-      max-width: 1040px;
+    .navbar {
+      max-width: 1000px;
       margin: 0 auto;
       padding: 1rem 1.5rem;
       display: flex;
@@ -85,154 +63,136 @@
       align-items: center;
     }
 
-    .brand {
+    .site-logo {
       font-weight: 700;
       font-size: 1.1rem;
-      color: var(--text-primary);
+      color: var(--text-main);
       text-decoration: none;
     }
 
-    .nav-links {
+    .menu-list {
       display: flex;
       gap: 1.75rem;
       list-style: none;
     }
 
-    .nav-links a {
+    .menu-list a {
       text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
+      color: var(--text-body);
+      font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
+    .menu-list a:hover {
+      color: var(--primary);
     }
 
-    .menu-toggle {
+    .nav-btn {
       display: none;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.45rem 0.65rem;
-      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.4rem 0.65rem;
       cursor: pointer;
     }
 
-    /* Layout Container */
-    .container {
-      max-width: 1040px;
+    .wrapper {
+      max-width: 1000px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
     section {
-      padding: 5.5rem 0;
+      padding: 4.5rem 0;
     }
 
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-top: 7rem;
+    .hero-section {
+      padding: 5.5rem 0 4.5rem;
     }
 
-    .hero-grid {
+    .hero-layout {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3.5rem;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
       align-items: center;
     }
 
-    .badge {
+    .subtitle-pill {
       display: inline-block;
-      padding: 0.35rem 0.85rem;
-      background: var(--accent-soft);
-      color: var(--accent);
+      padding: 0.3rem 0.85rem;
+      background: var(--primary-light);
+      color: var(--primary);
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
-    .hero h1 {
-      font-size: clamp(2.15rem, 4.2vw, 3.25rem);
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-      color: var(--text-primary);
+    .hero-section h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 1.1rem;
     }
 
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      max-width: 560px;
-      margin-bottom: 2rem;
+    .hero-section p {
+      color: var(--text-body);
+      font-size: 1.02rem;
+      margin-bottom: 1.8rem;
       text-align: justify;
       text-justify: inter-word;
     }
 
-    .btn-group {
+    .actions {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
-    .btn {
+    .button {
       display: inline-block;
-      padding: 0.8rem 1.6rem;
+      padding: 0.75rem 1.5rem;
       border-radius: 999px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 500;
       text-decoration: none;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--text-primary);
+    .button-dark {
+      background: var(--text-main);
       color: #FFFFFF;
     }
 
-    .btn-primary:hover {
-      background: var(--accent);
+    .button-dark:hover {
+      background: var(--primary);
     }
 
-    .btn-outline {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
+    .button-light {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--line);
     }
 
-    .btn-outline:hover {
-      border-color: var(--text-primary);
+    .button-light:hover {
+      border-color: var(--text-main);
     }
 
-    .hero-photo-wrap {
+    .profile-photo-box {
       display: flex;
       justify-content: center;
-      align-items: center;
     }
 
-    .hero-photo-ring {
-      position: relative;
-      width: clamp(280px, 31vw, 360px);
-      aspect-ratio: 1 / 1;
-      padding: 10px;
-      border-radius: 50%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.1);
-    }
-
-    .hero-photo-frame {
-      width: 100%;
-      height: 100%;
+    .profile-circle {
+      width: 290px;
+      height: 290px;
       border-radius: 50%;
       overflow: hidden;
-      background: var(--bg-subtle);
+      border: 6px solid var(--bg-card);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      background: var(--bg-tag);
     }
 
-    .hero-photo-frame img {
+    .profile-circle img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -240,378 +200,186 @@
       display: block;
     }
 
-    .hero-photo-fallback {
+    .photo-placeholder {
       width: 100%;
       height: 100%;
-      background: var(--bg-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
+      color: var(--text-body);
       font-size: 0.85rem;
       text-align: center;
-      padding: 1.25rem;
-      gap: 0.35rem;
+      padding: 1rem;
     }
 
-    .hero-photo-fallback strong {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.75rem;
-      color: var(--accent);
+    .photo-placeholder strong {
+      font-size: 1.8rem;
+      color: var(--primary);
     }
 
-    .photo-floating-chip {
-      position: absolute;
-      bottom: 14px;
-      right: -6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.15);
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .photo-floating-chip span {
-      color: var(--accent);
-    }
-
-    .section-label {
+    .heading-eyebrow {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--primary);
       font-weight: 600;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .section-title {
-      font-size: 1.9rem;
-      margin-bottom: 2rem;
-      color: var(--text-primary);
+    .heading-main {
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
     }
 
-    .about-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2.5rem;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.02);
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 2.25rem;
     }
 
-    .about-grid {
+    .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
+      gap: 2rem;
     }
 
-    .about-box p {
-      color: var(--text-secondary);
-      font-size: 1rem;
+    .card-panel p {
+      color: var(--text-body);
       text-align: justify;
       text-justify: inter-word;
     }
 
-    .stats-strip {
-      margin-top: 2rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border);
+    .info-row {
+      margin-top: 1.8rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    .stat-item strong {
+    .info-box strong {
       display: block;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.35rem;
-      color: var(--text-primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
     }
 
-    .stat-item span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .info-box span {
+      font-size: 0.86rem;
+      color: var(--text-light);
     }
 
-    .timeline-wrapper {
-      position: relative;
-      padding-left: 2rem;
+    .history-list {
+      border-left: 2px solid var(--line);
+      padding-left: 1.75rem;
       max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
 
-    .timeline-track {
-      position: absolute;
-      left: 0;
-      top: 0.4rem;
-      bottom: 0.4rem;
-      width: 2px;
-      background: var(--border);
-    }
-
-    .timeline-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--accent);
-      transform-origin: top center;
-      transform: scaleY(0);
-    }
-
-    .timeline-item {
+    .history-item {
       position: relative;
-      padding-bottom: 2.25rem;
     }
 
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .timeline-dot {
+    .history-item::before {
+      content: "";
       position: absolute;
-      left: -2.32rem;
-      top: 0.35rem;
-      width: 12px;
-      height: 12px;
+      left: -2.12rem;
+      top: 0.4rem;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--bg-surface);
-      border: 2.5px solid var(--accent);
+      background: var(--primary);
     }
 
-    .timeline-year {
+    .history-date {
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
     }
 
-    .timeline-item h3 {
-      font-size: 1.15rem;
+    .history-item h3 {
+      font-size: 1.12rem;
       margin-bottom: 0.35rem;
     }
 
-    .timeline-item p {
-      color: var(--text-secondary);
+    .history-item p {
+      color: var(--text-body);
       font-size: 0.95rem;
       text-align: justify;
       text-justify: inter-word;
     }
 
-    .section-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .section-header-row .section-title {
-      margin-bottom: 0;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--text-primary);
-      color: #FFFFFF;
-      border-color: var(--text-primary);
-    }
-
-    .projects-grid {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.4rem;
     }
 
-    .project-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.6rem;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent-mid);
-      box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.12);
-    }
-
-    .project-visual {
-      height: 170px;
-      background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .project-visual svg {
-      width: 100%;
-      height: 100%;
-      max-width: 240px;
-    }
-
-    .project-body {
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.65rem;
-    }
-
-    .project-cat {
-      font-size: 0.75rem;
+    .label-pill {
+      align-self: flex-start;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.2rem 0.6rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.22rem 0.65rem;
       border-radius: 6px;
+      margin-bottom: 0.85rem;
     }
 
-    .project-link-hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 500;
+    .item-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.55rem;
     }
 
-    .project-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-primary);
-    }
-
-    .project-card p {
-      font-size: 0.89rem;
-      color: var(--text-secondary);
+    .item-card p {
+      font-size: 0.92rem;
+      color: var(--text-body);
       margin-bottom: 1.1rem;
       flex-grow: 1;
       text-align: justify;
       text-justify: inter-word;
     }
 
-    .tech-pills {
+    .tag-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
     }
 
-    .tech-pills span {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      background: var(--bg-subtle);
-      padding: 0.2rem 0.55rem;
+    .tag-group span {
+      font-size: 0.76rem;
+      color: var(--text-body);
+      background: var(--bg-tag);
+      padding: 0.22rem 0.6rem;
       border-radius: 5px;
       font-weight: 500;
     }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .bio-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-      will-change: transform, opacity;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .bio-card:hover {
-      border-color: #CBD5E1;
-      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.1);
-    }
-
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 1.25rem;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .card-icon svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-    }
-
-    .bio-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.6rem;
-      color: var(--text-primary);
-    }
-
-    .bio-card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    .stack-bar {
-      margin-top: 2rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+    .tools-box {
+      margin-top: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 1.25rem 1.5rem;
       display: flex;
@@ -621,208 +389,110 @@
       gap: 1rem;
     }
 
-    .stack-bar-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    .tools-box strong {
+      font-size: 0.88rem;
     }
 
-    .stack-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .stack-badge {
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0.35rem 0.8rem;
-      border-radius: 8px;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .cta {
-      position: relative;
-      overflow: hidden;
-      background: var(--ink);
+    /* Kontak */
+    .contact-banner {
+      background: var(--text-main);
       color: #FFFFFF;
-      border-radius: 28px;
-      padding: 3.5rem;
+      border-radius: 20px;
+      padding: 3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2rem;
+      gap: 1.5rem;
       flex-wrap: wrap;
     }
 
-    .cta::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -120px;
-      width: 380px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.55), transparent 70%);
+    .contact-banner h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.4rem;
     }
 
-    .cta > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .cta h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      line-height: 1.15;
-      max-width: 18ch;
-    }
-
-    .cta p {
+    .contact-banner p {
       color: #CBD5E1;
-      margin-top: 0.6rem;
-      max-width: 42ch;
-    }
-
-    .cta .btn {
-      background: #FFFFFF;
-      color: var(--ink);
-    }
-
-    .cta .btn:hover {
-      background: var(--accent-soft);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 120;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 540px;
-      width: 100%;
-      padding: 2rem;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .modal-close {
-      background: var(--bg-subtle);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.1rem;
-      color: var(--text-primary);
-    }
-
-    .modal-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .modal-card p {
-      color: var(--text-secondary);
       font-size: 0.95rem;
-      margin-bottom: 1.25rem;
-      text-align: justify;
-      text-justify: inter-word;
     }
 
-    /* Footer */
+    .contact-banner .button {
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .contact-banner .button:hover {
+      background: var(--primary-light);
+    }
+
     footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 0;
-      background: var(--bg-surface);
-      margin-top: 3rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg-card);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
     }
 
-    .footer-content {
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      color: var(--text-muted);
       font-size: 0.9rem;
+      color: var(--text-light);
     }
 
-    .footer-links {
+    .social-links {
       display: flex;
       gap: 1.5rem;
     }
 
-    .footer-links a {
-      color: var(--text-secondary);
+    .social-links a {
+      color: var(--text-body);
       text-decoration: none;
       font-weight: 500;
     }
 
-    .footer-links a:hover {
-      color: var(--accent);
+    .social-links a:hover {
+      color: var(--primary);
     }
 
-    @media (max-width: 900px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 850px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 768px) {
-      .cta {
-        padding: 2.4rem 1.8rem;
-      }
-      .hero-grid, .about-grid, .cards-grid, .projects-grid, .stats-strip {
+      .hero-layout, .two-col, .grid-2, .info-row {
         grid-template-columns: 1fr;
       }
-      .hero-grid {
-        gap: 2.75rem;
-      }
-      .hero-photo-wrap {
+      .profile-photo-box {
         order: -1;
       }
-      .hero-photo-ring {
-        width: 245px;
+      .profile-circle {
+        width: 220px;
+        height: 220px;
       }
-      .menu-toggle {
+      .contact-banner {
+        padding: 2.2rem 1.6rem;
+      }
+      .nav-btn {
         display: block;
       }
-      .nav-links {
+      .menu-list {
         display: none;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--bg-surface);
-        border-bottom: 1px solid var(--border);
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--line);
         flex-direction: column;
         padding: 1rem 1.5rem;
-        gap: 1rem;
+        gap: 0.9rem;
       }
-      .nav-links.open {
+      .menu-list.show {
         display: flex;
       }
     }
@@ -830,52 +500,45 @@
 </head>
 <body>
 
-  <div class="scroll-progress"></div>
-
   <header>
-    <div class="nav-container">
-      <a href="#top" class="brand" data-scroll>Yoga Ramadhani</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#tentang" data-scroll>Tentang</a></li>
-        <li><a href="#perjalanan" data-scroll>Perjalanan</a></li>
-        <li><a href="#proyek" data-scroll>Proyek</a></li>
-        <li><a href="#sorotan" data-scroll>Sorotan</a></li>
-        <li><a href="#kontak" data-scroll>Kontak</a></li>
+    <nav class="navbar">
+      <a href="#beranda" class="site-logo">Yoga Ramadhani</a>
+      <button class="nav-btn" id="navBtn" aria-label="Menu">☰</button>
+      <ul class="menu-list" id="menuList">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#perjalanan">Perjalanan</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#kontak">Kontak</a></li>
       </ul>
-    </div>
+    </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
+  <main id="beranda">
+    <section class="hero-section">
+      <div class="wrapper hero-layout">
         <div>
-          <span class="badge hero-anim">Biografi & Portofolio</span>
-          <h1 class="hero-anim">Teknologi yang baik bukan hanya soal kode yang berjalan, tapi solusi yang memudahkan</h1>
-          <p class="hero-anim">
-            Halo! Saya Yoga, Mahasiswa Universitas Muhammadiyah Yogyakarta Program Studi Teknologi Informasi. Saat ini saya sedang menekuni pembelajaran teknologi informasi secara mendalam, mulai dari pengembangan web, konfigurasi jaringan, hingga pemodelan proses bisnis. Saya berkomitmen untuk terus mengasah kemampuan teknis dan analitis agar dapat memberikan hasil yang berarti dalam setiap proyek yang saya tangani
+          <span class="subtitle-pill">Biografi & Portofolio</span>
+          <h1>Mengeksplorasi Pemahaman Teknologi dan Pengembangan Website</h1>
+          <p>
+            Halo! Saya Yoga, Mahasiswa Universitas Muhammadiyah Yogyakarta Program Studi Teknologi Informasi. Saat ini saya sedang menekuni pembelajaran teknologi informasi secara mendalam, mulai dari pengembangan web, konfigurasi jaringan, hingga pemodelan proses bisnis. Saya berkomitmen untuk terus mengasah kemampuan teknis dan analitis agar dapat memberikan hasil yang berarti dalam setiap proyek yang saya tangani.
           </p>
-          <div class="btn-group hero-anim">
-            <a href="#proyek" class="btn btn-primary" data-scroll>Lihat Proyek</a>
-            <a href="#tentang" class="btn btn-outline" data-scroll>Baca Biografi</a>
+          <div class="actions">
+            <a href="#proyek" class="button button-dark">Lihat Proyek</a>
+            <a href="#tentang" class="button button-light">Baca Biografi</a>
           </div>
         </div>
 
-        <div class="hero-photo-wrap hero-anim">
-          <div class="hero-photo-ring">
-            <div class="hero-photo-frame">
-              <img
-                src="1681282902703.jpg"
-                alt="Foto Profil Yoga Ramadhani"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="hero-photo-fallback" style="display: none;">
-                <strong>YR</strong>
-                <span>Simpan foto sebagai<br><code>1681282902703.jpg</code></span>
-              </div>
-            </div>
-            <div class="photo-floating-chip">
-              <span>●</span> Always Learning
+        <div class="profile-photo-box">
+          <div class="profile-circle">
+            <img
+              src="1681282902703.jpg"
+              alt="Foto Profil Yoga Ramadhani"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <strong>YR</strong>
+              <span>Simpan foto sebagai<br><code>1681282902703.jpg</code></span>
             </div>
           </div>
         </div>
@@ -883,30 +546,30 @@
     </section>
 
     <section id="tentang">
-      <div class="container">
-        <div class="section-label gsap-reveal">01 / Tentang</div>
-        <h2 class="section-title gsap-reveal">Latar Belakang Singkat</h2>
-        <div class="about-box gsap-reveal">
-          <div class="about-grid">
+      <div class="wrapper">
+        <div class="heading-eyebrow">Tentang</div>
+        <h2 class="heading-main">Latar Belakang Singkat</h2>
+        <div class="card-panel">
+          <div class="two-col">
             <p>
-              Ketertarikan pada dunia teknologi bermula dari rasa ingin tahu tentang bagaimana sebuah aplikasi dapat berjalan memudahkan kegiatan manusia sehari-hari. Sejak menempuh pendidikan di bidang teknologi, fokus utama selalu diarahkan pada fondasi rekayasa perangkat lunak yang efisien dan terstruktur.
+              Ketertarikan saya pada dunia teknologi bermula dari rasa ingin tahu tentang bagaimana sebuah sistem atau aplikasi dapat berjalan memudahkan kegiatan manusia sehari-hari. Saat menempuh pendidikan di bidang teknologi, fokus utama selalu diarahkan pada fondasi pemrograman yang efisien dan terstruktur.
             </p>
             <p>
-              Di luar pengembangan teknis, aktif terlibat dalam komunitas akademik, berbagi wawasan terkait riset teknologi, serta merancang alur kerja kolaboratif agar setiap proyek berjalan tepat sasaran tanpa kerumitan yang tidak perlu.
+              Selain itu, saya selalu ingin mempelajari hal baru yang belum saya ketahui, mencoba aktif terlibat dalam komunitas akademik, berbagi wawasan terkait teknologi, serta merancang alur kerja kolaboratif agar setiap proyek berjalan sesuai dengan tujuan.
             </p>
           </div>
-          <div class="stats-strip">
-            <div class="stat-item">
-              <strong>Bidang Yang Diminati</strong>
-              <span>Networking, Pengembangan Web, Basis Data & Cybersecurity(kykny)</span>
+          <div class="info-row">
+            <div class="info-box">
+              <strong>Bidang Diminati</strong>
+              <span>Networking, Pengembangan Web, Basis Data & Cybersecurity</span>
             </div>
-            <div class="stat-item">
+            <div class="info-box">
               <strong>Pengalaman Industri</strong>
-              <span>PKL/Magang - PT. Sanken Argadwija</span>
+              <span>PKL/Magang — PT. Sanken Argadwija</span>
             </div>
-            <div class="stat-item">
+            <div class="info-box">
               <strong>Status Studi</strong>
-              <span>Mahasiswa Baru (masih pemula:D)</span>
+              <span>Mahasiswa Teknologi Informasi UMY</span>
             </div>
           </div>
         </div>
@@ -914,239 +577,137 @@
     </section>
 
     <section id="perjalanan">
-      <div class="container">
-        <div class="section-label gsap-reveal">02 / Perjalanan</div>
-        <h2 class="section-title gsap-reveal">Riwayat & Pengalaman</h2>
+      <div class="wrapper">
+        <div class="heading-eyebrow">Perjalanan</div>
+        <h2 class="heading-main">Riwayat & Pengalaman</h2>
 
-        <div class="timeline-wrapper">
-          <div class="timeline-track">
-            <div class="timeline-fill"></div>
-          </div>
-
-          <div class="timeline-item gsap-timeline">
-            <span class="timeline-dot"></span>
-            <div class="timeline-year">2022 — 2025</div>
+        <div class="history-list">
+          <div class="history-item">
+            <div class="history-date">2022 — 2025</div>
             <h3>Sekolah Menengah Kejuruan — Teknik Komputer & Jaringan</h3>
-            <p>Fokus pada keterampilan komputer jaringan, Mempelajari fondasi infrastruktur jaringan, merancang topologi jaringan, mengimplementasikan protokol komunikasi, dan melaksanakan PRAKERIN (Praktik Kerja Industri) di perusahaan elektronik</p>
+            <p>Mempelajari fondasi infrastruktur jaringan, merancang topologi jaringan, mengimplementasikan protokol komunikasi, dan melaksanakan PRAKERIN (Praktik Kerja Industri) di perusahaan elektronik.</p>
           </div>
 
-          <div class="timeline-item gsap-timeline">
-            <span class="timeline-dot"></span>
-            <div class="timeline-year">2023</div>
+          <div class="history-item">
+            <div class="history-date">2023</div>
             <h3>Praktik Kerja Lapangan — PT. Sanken Argadwija</h3>
-            <p>Melaksanakan Praktik Kerja Industri (PRAKERIN) di PT Sanken Argadwija pada bagian Line Assembly. Bertanggung jawab melakukan perakitan komponen elektronik secara presisi, menjaga standardisasi kualitas produk, memastikan efisiensi alur kerja di lini perakitan, dan kemampuan bekerja secara tim dalam lingkungan industri manufaktur yang dinamis</p>
+            <p>Melaksanakan Praktik Kerja Industri (PRAKERIN) di PT Sanken Argadwija pada bagian Line Assembly. Bertanggung jawab melakukan perakitan komponen elektronik secara presisi, menjaga standardisasi kualitas produk, dan memastikan efisiensi alur kerja di lini perakitan.</p>
           </div>
 
-          <div class="timeline-item gsap-timeline">
-            <span class="timeline-dot"></span>
-            <div class="timeline-year">2025 — Sekarang</div>
+          <div class="history-item">
+            <div class="history-date">2025 — Sekarang</div>
             <h3>Studi Teknologi Informasi — Universitas Muhammadiyah Yogyakarta</h3>
-            <p>Mendalami algoritma pemrograman, pemodelan proses bisnis, dan perancangan basis data relasional</p>
+            <p>Mendalami algoritma pemrograman, pemodelan proses bisnis, dan perancangan basis data relasional.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section id="proyek">
-      <div class="container">
-        <div class="section-header-row gsap-reveal">
-          <div>
-            <div class="section-label">03 / Proyek & Karya</div>
-            <h2 class="section-title">Studi Kasus Pilihan</h2>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" data-filter="all">Semua</button>
-            <button class="filter-btn" data-filter="jaringan">Jaringan</button>
-            <button class="filter-btn" data-filter="web">Web & Data</button>
-            <button class="filter-btn" data-filter="analisis">Analisis</button>
-          </div>
-        </div>
+      <div class="wrapper">
+        <div class="heading-eyebrow">Proyek & Karya</div>
+        <h2 class="heading-main">Studi Kasus Pilihan</h2>
 
-        <div class="projects-grid">
-          <article class="project-card gsap-reveal" data-category="jaringan"
-            data-title="Perancangan Topologi Jaringan Multi-VLAN"
-            data-cat="Infrastruktur Jaringan"
-            data-desc="Merancang pengelompokan jaringan menggunakan VLAN, inter-VLAN routing, dan pembagian DHCP otomatis untuk meningkatkan keamanan lalu lintas data antar divisi serta meminimalkan broadcast domain">
-            <div class="project-visual">
-              <svg viewBox="0 0 240 130" fill="none">
-                <rect x="92" y="10" width="56" height="26" rx="6" fill="#2563EB"/>
-                <text x="120" y="26" fill="#FFFFFF" font-size="9" font-family="Inter" font-weight="600" text-anchor="middle">Router</text>
-                <line x1="120" y1="36" x2="60" y2="62" stroke="#94A3B8" stroke-width="1.5"/>
-                <line x1="120" y1="36" x2="180" y2="62" stroke="#94A3B8" stroke-width="1.5"/>
-                <rect x="28" y="62" width="64" height="22" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
-                <text x="60" y="76" fill="#0F172A" font-size="8.5" font-family="Inter" font-weight="600" text-anchor="middle">Switch VLAN 10</text>
-                <rect x="148" y="62" width="64" height="22" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
-                <text x="180" y="76" fill="#0F172A" font-size="8.5" font-family="Inter" font-weight="600" text-anchor="middle">Switch VLAN 20</text>
-                <line x1="45" y1="84" x2="45" y2="104" stroke="#CBD5E1" stroke-width="1.5"/>
-                <line x1="75" y1="84" x2="75" y2="104" stroke="#CBD5E1" stroke-width="1.5"/>
-                <line x1="165" y1="84" x2="165" y2="104" stroke="#CBD5E1" stroke-width="1.5"/>
-                <line x1="195" y1="84" x2="195" y2="104" stroke="#CBD5E1" stroke-width="1.5"/>
-                <circle cx="45" cy="110" r="6" fill="#DBEAFE" stroke="#2563EB"/>
-                <circle cx="75" cy="110" r="6" fill="#DBEAFE" stroke="#2563EB"/>
-                <circle cx="165" cy="110" r="6" fill="#DBEAFE" stroke="#2563EB"/>
-                <circle cx="195" cy="110" r="6" fill="#DBEAFE" stroke="#2563EB"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-cat">Jaringan</span>
-                <span class="project-link-hint">Detail →</span>
-              </div>
-              <h3>Topologi Jaringan Multi-VLAN</h3>
-              <p>Pengelompokan jaringan lokal dengan inter-VLAN routing dan manajemen alamat IP terpusat</p>
-              <div class="tech-pills">
-                <span>Cisco Packet Tracer</span>
-                <span>VLAN</span>
-                <span>Routing</span>
-              </div>
+        <div class="grid-3">
+          <article class="item-card">
+            <span class="label-pill">Jaringan</span>
+            <h3>Topologi Jaringan Multi-VLAN</h3>
+            <p>Merancang pengelompokan jaringan menggunakan VLAN, inter-VLAN routing, dan pembagian DHCP otomatis untuk menjaga efisiensi lalu lintas data antar divisi.</p>
+            <div class="tag-group">
+              <span>Cisco Packet Tracer</span>
+              <span>VLAN</span>
+              <span>Routing</span>
             </div>
           </article>
 
-          <article class="project-card gsap-reveal" data-category="web"
-            data-title="Sistem Informasi"
-            data-cat="Web & Data"
-            data-desc="Membangun antarmuka web responsif yang mengelola data personal">
-            <div class="project-visual">
-              <svg viewBox="0 0 240 130" fill="none">
-                <rect x="24" y="14" width="192" height="102" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-                <circle cx="38" cy="26" r="3" fill="#CBD5E1"/>
-                <circle cx="48" cy="26" r="3" fill="#CBD5E1"/>
-                <circle cx="58" cy="26" r="3" fill="#CBD5E1"/>
-                <line x1="24" y1="36" x2="216" y2="36" stroke="#E2E8F0"/>
-                <rect x="36" y="46" width="52" height="58" rx="5" fill="#EFF6FF"/>
-                <rect x="98" y="46" width="104" height="16" rx="4" fill="#2563EB"/>
-                <rect x="98" y="68" width="104" height="12" rx="4" fill="#F1F5F9"/>
-                <rect x="98" y="86" width="76" height="12" rx="4" fill="#F1F5F9"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-cat">Web & Data</span>
-                <span class="project-link-hint">Detail →</span>
-              </div>
-              <h3>Sistem Informasi</h3>
-              <p>Aplikasi web pengelolaan data dengan skema relasional yang terstruktur dan efisien</p>
-              <div class="tech-pills">
-                <span>HTML/CSS/JS</span>
-                <span>MySQL</span>
-                <span>ERD</span>
-              </div>
+          <article class="item-card">
+            <span class="label-pill">Web & Data</span>
+            <h3>Sistem Informasi</h3>
+            <p>Membangun antarmuka web responsif untuk pengelolaan data dengan skema basis data relasional yang terstruktur dan efisien.</p>
+            <div class="tag-group">
+              <span>HTML/CSS/JS</span>
+              <span>MySQL</span>
+              <span>ERD</span>
             </div>
           </article>
 
-          <article class="project-card gsap-reveal" data-category="analisis"
-            data-title="Pemodelan Alur Layanan Akademik (BPMN)"
-            data-cat="Analisis Sistem"
-            data-desc="Memodelkan, menganalisis, dan merancang alur proses bisnis secara terstruktur menggunakan notasi standar dan komponen objek BPMN sehingga mudah dipahami oleh pengguna kepentingan teknis maupun non-teknis">
-            <div class="project-visual">
-              <svg viewBox="0 0 240 130" fill="none">
-                <circle cx="34" cy="65" r="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
-                <line x1="44" y1="65" x2="68" y2="65" stroke="#2563EB" stroke-width="1.5"/>
-                <rect x="68" y="49" width="50" height="32" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
-                <text x="93" y="68" fill="#0F172A" font-size="8" font-family="Inter" font-weight="600" text-anchor="middle">Validasi</text>
-                <line x1="118" y1="65" x2="140" y2="65" stroke="#2563EB" stroke-width="1.5"/>
-                <polygon points="154,51 168,65 154,79 140,65" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-                <line x1="168" y1="65" x2="194" y2="65" stroke="#2563EB" stroke-width="1.5"/>
-                <circle cx="204" cy="65" r="10" fill="#2563EB"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-cat">Analisis</span>
-                <span class="project-link-hint">Detail →</span>
-              </div>
-              <h3>Pemodelan Alur Layanan (BPMN)</h3>
-              <p>Gambaran/Visualisasi proses bisnis dan identifikasi untuk efisiensi operasional</p>
-              <div class="tech-pills">
-                <span>BPMN 2.0</span>
-                <span>Flowchart</span>
-                <span>Analisis Sistem</span>
-              </div>
+          <article class="item-card">
+            <span class="label-pill">Analisis</span>
+            <h3>Pemodelan Alur Layanan (BPMN)</h3>
+            <p>Memodelkan dan menganalisis alur proses bisnis menggunakan notasi standar BPMN 2.0 untuk memetakan efisiensi layanan operasional.</p>
+            <div class="tag-group">
+              <span>BPMN 2.0</span>
+              <span>Flowchart</span>
+              <span>Analisis Sistem</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="sorotan">
-      <div class="container">
-        <div class="section-label gsap-reveal">04 / Fokus & Kompetensi</div>
-        <h2 class="section-title gsap-reveal">Bidang Keahlian Utama</h2>
+    <section id="keahlian">
+      <div class="wrapper">
+        <div class="heading-eyebrow">Fokus & Kompetensi</div>
+        <h2 class="heading-main">Bidang Keahlian Utama</h2>
 
-        <div class="cards-grid">
-          <article class="bio-card">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></div>
-            <span class="card-tag">Networking</span>
+        <div class="grid-2">
+          <article class="item-card">
+            <span class="label-pill">Networking</span>
             <h3>Konfigurasi Jaringan</h3>
-            <p>Merancang topologi jaringan, mengimplementasikan protokol komunikasi, dan mengoptimalkan kinerja jaringan</p>
+            <p>Merancang topologi jaringan, mengimplementasikan protokol komunikasi, dan mengoptimalkan kinerja jaringan.</p>
           </article>
 
-          <article class="bio-card">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <span class="card-tag">Frontend & Interaksi</span>
+          <article class="item-card">
+            <span class="label-pill">Frontend & Interaksi</span>
             <h3>Antarmuka Web Modern</h3>
-            <p>Merancang halaman web responsif, efisien, dan stabil</p>
+            <p>Merancang halaman web yang responsif, rapi, dan nyaman diakses di berbagai ukuran layar.</p>
           </article>
 
-          <article class="bio-card">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
-            <span class="card-tag">Backend & Data</span>
+          <article class="item-card">
+            <span class="label-pill">Backend & Data</span>
             <h3>Basis Data</h3>
-            <p>Menyusun struktur data relasional yang konsisten, aman, dan efisien saat menangani pertumbuhan data</p>
+            <p>Menyusun struktur data relasional yang konsisten, aman, dan efisien saat menangani pertumbuhan data.</p>
           </article>
 
-          <article class="bio-card">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></div>
-            <span class="card-tag">Analisis Sistem</span>
+          <article class="item-card">
+            <span class="label-pill">Analisis Sistem</span>
             <h3>Pemodelan Proses</h3>
-            <p>Memetakan alur kerja web secara visual untuk menemukan hambatan operasional dan merancang solusi otomatisasi yang terukur</p>
+            <p>Memetakan alur kerja sistem secara visual untuk menemukan hambatan operasional dan merancang alur yang terukur.</p>
           </article>
         </div>
 
-        <div class="stack-bar gsap-reveal">
-          <div class="stack-bar-label">Perangkat & Teknologi:</div>
-          <div class="stack-list">
-            <span class="stack-badge">Cisco Packet Tracer</span>
-            <span class="stack-badge">MikroTik</span>
-            <span class="stack-badge">HTML & CSS</span>
-            <span class="stack-badge">Python</span>
-            <span class="stack-badge">MySQL</span>
-            <span class="stack-badge">BPMN</span>
-            <span class="stack-badge">GitHub</span>
+        <div class="tools-box">
+          <strong>Perangkat & Teknologi:</strong>
+          <div class="tag-group">
+            <span>Cisco Packet Tracer</span>
+            <span>MikroTik</span>
+            <span>HTML & CSS</span>
+            <span>Python</span>
+            <span>MySQL</span>
+            <span>BPMN</span>
+            <span>GitHub</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="kontak" style="padding-top: 2rem;">
-      <div class="container">
-        <div class="cta">
+    <section id="kontak">
+      <div class="wrapper">
+        <div class="contact-banner">
           <div>
             <h2>Punya sebuah proyek atau ide untuk dibahas?</h2>
-            <p>Masukan, saran, dan kritik yang menunjang akan sangat kami terima</p>
+            <p>Masukan, saran, dan diskusi kolaborasi akan sangat saya terima.</p>
           </div>
-          <a href="mailto:yogaramadhani222@gmail.com" class="btn">Hubungi Email</a>
+          <a href="mailto:yogaramadhani222@gmail.com" class="button">Hubungi Email</a>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="projectModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <span class="project-cat" id="modalCat">Kategori</span>
-        <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
-      </div>
-      <h3 id="modalTitle">Judul Proyek</h3>
-      <p id="modalDesc">Deskripsi lengkap proyek.</p>
-      <a href="#kontak" class="btn btn-primary" id="modalAskBtn">Diskusikan Proyek Ini</a>
-    </div>
-  </div>
-
   <footer>
-    <div class="container footer-content">
-      <div>❝moto hidup, hidup jokowi❞</div>
-      <div class="footer-links">
+    <div class="wrapper footer-inner">
+      <div>© Yoga Ramadhani</div>
+      <div class="social-links">
         <a href="mailto:yogaramadhani222@gmail.com">Email</a>
         <a href="https://github.com/yogaramadhani" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.instagram.com/ygarmdhn?jplx=N2Fnd3c2YWowOXE3" target="_blank" rel="noopener">Instagram</a>
@@ -1154,172 +715,18 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    const navBtn = document.getElementById("navBtn");
+    const menuList = document.getElementById("menuList");
 
-  <script type="module">
-    import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
+    navBtn.addEventListener("click", () => {
+      menuList.classList.toggle("show");
     });
 
-    gsap.registerPlugin(ScrollTrigger);
-    lenis.on("scroll", ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-    });
-
-    document.querySelectorAll("[data-scroll]").forEach((anchor) => {
-      anchor.addEventListener("click", (e) => {
-        const targetId = anchor.getAttribute("href");
-        if (targetId && targetId.startsWith("#")) {
-          e.preventDefault();
-          navLinks.classList.remove("open");
-          lenis.scrollTo(targetId, { offset: -60 });
-        }
+    menuList.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuList.classList.remove("show");
       });
-    });
-
-    gsap.to(".scroll-progress", {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "body",
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.2
-      }
-    });
-
-    gsap.from(".hero-anim", {
-      y: 26,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.12,
-      ease: "power3.out",
-      clearProps: "transform"
-    });
-
-    gsap.utils.toArray(".gsap-reveal").forEach((el) => {
-      gsap.from(el, {
-        y: 28,
-        opacity: 0,
-        duration: 0.75,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      });
-    });
-
-    gsap.to(".timeline-fill", {
-      scaleY: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".timeline-wrapper",
-        start: "top 75%",
-        end: "bottom 65%",
-        scrub: 0.4
-      }
-    });
-
-    gsap.utils.toArray(".gsap-timeline").forEach((item) => {
-      gsap.from(item, {
-        x: -18,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: item,
-          start: "top 85%"
-        }
-      });
-    });
-
-    const cards = document.querySelectorAll(".bio-card");
-    cards.forEach((card, index) => {
-      card.style.opacity = "0";
-      card.style.transform = "translateY(32px)";
-
-      inView(
-        card,
-        () => {
-          animate(
-            card,
-            { opacity: 1, transform: "translateY(0px)" },
-            {
-              duration: 0.6,
-              delay: index * 0.12,
-              easing: [0.22, 1, 0.36, 1]
-            }
-          );
-        },
-        { amount: 0.2 }
-      );
-
-      card.addEventListener("pointerenter", () => {
-        animate(card, { transform: "translateY(-7px)" }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });
-      });
-
-      card.addEventListener("pointerleave", () => {
-        animate(card, { transform: "translateY(0px)" }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });
-      });
-    });
-
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const projectCards = document.querySelectorAll(".project-card");
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-
-        projectCards.forEach((card) => {
-          if (filter === "all" || card.dataset.category === filter) {
-            card.style.display = "flex";
-          } else {
-            card.style.display = "none";
-          }
-        });
-      });
-    });
-
-    const modal = document.getElementById("projectModal");
-    const modalClose = document.getElementById("modalClose");
-    const modalAskBtn = document.getElementById("modalAskBtn");
-
-    projectCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        document.getElementById("modalTitle").textContent = card.dataset.title;
-        document.getElementById("modalCat").textContent = card.dataset.cat;
-        document.getElementById("modalDesc").textContent = card.dataset.desc;
-        modal.classList.add("open");
-      });
-    });
-
-    modalClose.addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
-    });
-    modalAskBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      modal.classList.remove("open");
-      lenis.scrollTo("#kontak", { offset: -60 });
     });
   </script>
 </body>
